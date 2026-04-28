@@ -1,5 +1,5 @@
 # If you come from bash you might have to change your $PATH.
-export PATH=$HOME/bin:/usr/local/bin:$PATH
+export PATH="$(brew --prefix vim)/bin:$HOME/bin:/usr/local/bin:/Applications/IntelliJ IDEA.app/Contents/MacOS:$PATH"
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -9,6 +9,11 @@ export ZSH="$HOME/.oh-my-zsh"
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="mrtazz"
+
+# History
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000000
+SAVEHIST=10000000
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -68,7 +73,7 @@ ZSH_THEME="mrtazz"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git docker colored-man-pages)
+plugins=(git docker colored-man-pages zsh-syntax-highlighting zsh-autosuggestions)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -77,7 +82,7 @@ source $ZSH/oh-my-zsh.sh
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
@@ -103,9 +108,20 @@ findHere() {
 findOpenInVim() {
 	find . -iname $@  -exec vi {} \;
 }
+getJarSizeFromM2Repo() {
+	find ~/.m2/repository -type f -iname "$@*jar" -exec du -k {} \;
+}
+getPomFromM2Repo() {
+	find ~/.m2/repository -type f -iname "*$@*.pom"
+}
 alias f="findHere"
 alias fvi="findOpenInVim"
-alias xclip="/usr/bin/xclip -selection clipboard"
+alias m2JarSize="getJarSizeFromM2Repo"
+alias m2Pom="getPomFromM2Repo"
+alias mc="mc -u"
+alias fjar="find . -iname '*.jar'"
+alias mvn_fast="-Dcpd.skip=true -Dpmd.skip=true -DskipTests=true -Dspotbugs.skip=true -Dcheckstyle.skip"
+#alias xclip="/usr/bin/xclip -selection clipboard"
 
 rscp() {
 	rsync -avvHPS --rsh='ssh' $@

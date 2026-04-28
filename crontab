@@ -7,3 +7,4 @@
 0 16 * * * aplay $HOME/.jirkafm/my-env/bell.wav
 0 17 * * * aplay $HOME/.jirkafm/my-env/bell.wav
 0 18 * * * aplay $HOME/.jirkafm/my-env/bell.wav
+30 14 * * * cp /Users/jikaplan/.zsh_history /Users/jikaplan/.jirkafm/zsh_hist/zsh_history_$(date +\%Y_\%m_\%d).bak
