@@ -1,0 +1,16 @@
+[terminal]
+# Login zsh so PATH (Homebrew) is set even when Alacritty is started from Finder/Dock.
+# Each window gets its own tmux session, destroyed when the window is closed.
+shell = { program = "/bin/zsh", args = ["-l", "-c", "tmux new-session \\; set-option destroy-unattached on"] }
+
+[window]
+# Option key acts as Alt (needed for tmux M-arrow / M-C-x bindings).
+option_as_alt = "Both"
+
+[keyboard]
+# Cmd+arrow sends the Ctrl+arrow sequence, so tmux runs its C-Right / C-Down split bindings
+# (macOS Mission Control grabs the real Ctrl+arrow keys).
+bindings = [
+  { key = "ArrowRight", mods = "Command", chars = "\u001b[1;5C" },
+  { key = "ArrowDown", mods = "Command", chars = "\u001b[1;5B" },
+]
