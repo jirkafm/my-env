@@ -4,6 +4,9 @@
 shell = { program = "/bin/zsh", args = ["-l", "-c", "tmux new-session \\; set-option destroy-unattached on"] }
 
 [window]
+# Open every new window maximized.
+startup_mode = "Maximized"
+
 # Option key acts as Alt (needed for tmux M-arrow / M-C-x bindings).
 option_as_alt = "Both"
 
